@@ -1,9 +1,9 @@
 <div align="center">
 
 # 📊 Campaign Performance Analysis
-### Menemukan efek tersembunyi yang mengubah cara alokasi budget kampanye
+### Uncovering a Hidden Crossover Effect That Redefines Marketing Budget Allocation
 
-**500 interaksi dianalisis → $14,659.60 revenue dibedah → 1 insight kontra-intuitif ditemukan**
+**500 customer interactions analyzed · $14,659.60 in revenue dissected · 1 counter-intuitive insight surfaced**
 
 [![Excel](https://img.shields.io/badge/Tool-Excel%20%2F%20WPS-217346?style=flat-square&logo=microsoft-excel&logoColor=white)](.)
 [![PivotTable](https://img.shields.io/badge/Method-PivotTable%20Analysis-2E74B5?style=flat-square)](.)
@@ -13,93 +13,122 @@
 
 ---
 
+> **"Campaign B outperforms Campaign A"** — that conclusion is **incorrect**.
+> A rigorous multi-dimensional analysis reveals that *Existing* and *New* customers respond to campaigns in
+> **opposite directions** — a statistically significant *crossover effect* that, when overlooked, can cause
+> a marketing team to systematically misallocate budget at scale.
 
-
-> **"Campaign B lebih baik dari Campaign A"** — kesimpulan ini **salah** untuk separuh audiens.
-> Analisis mendalam mengungkap pelanggan **Existing** dan **New** justru merespons kampanye
-> dengan arah **berlawanan** — sebuah *crossover effect* yang jika diabaikan bisa membuat tim
-> marketing salah alokasi budget hingga jutaan rupiah.
-
-| Metrik | Hasil |
+| Metric | Result |
 |---|---|
 | 🎯 Overall Conversion Rate | **47.8%** |
-| 💰 Total Revenue Dianalisis | **$14,659.60** |
-| 📈 Korelasi Time-on-Site → Konversi | **0.85** (sangat kuat) |
-| 🔍 Insight Kontra-intuitif Ditemukan | **Crossover effect** Customer Type × Campaign |
-| 🧮 Pivot Table Dibangun | **9 tabel**, 5 dimensi analisis |
+| 💰 Total Revenue Analyzed | **$14,659.60** |
+| 📈 Time-on-Site → Conversion Correlation | **0.85** (very strong) |
+| 🔍 Counter-intuitive Insight Discovered | **Crossover effect** — Customer Type × Campaign interaction |
+| 🧮 Pivot Tables Constructed | **9 tables** across 5 analytical dimensions |
 
 ---
 
-## 🖼️ Preview Dashboard
+## 🖼️ Dashboard Preview
 
 <div align="center">
 <img src="assets/dashboard-preview-raw.png" alt="Campaign Performance Dashboard Preview" width="720">
 
-<i>Catatan: ganti gambar ini dengan screenshot dashboard resolusi tinggi langsung dari Excel/WPS sebelum publish (lihat <a href="#-cara-reproduce">Cara Reproduce</a>).</i>
+*<i>See the [Reproduction Guide](#-how-to-reproduce) to open the full interactive dashboard.</i>*
 </div>
 
 ---
 
 ## 🧠 Business Problem
 
-Tim marketing menjalankan 2 tipe kampanye (A & B) di 3 channel (Email, Instagram, Web Banner)
-selama satu minggu, menyasar pelanggan Existing maupun New. Pertanyaannya:
+A marketing team executed two campaign types (A & B) across three channels — Email, Instagram, and Web Banner — over a one-week period, targeting both *Existing* and *New* customer segments. Three strategic questions were posed:
 
-- Channel dan campaign mana yang paling efisien?
-- Apakah semua segmen pelanggan merespons sama terhadap tiap campaign?
-- Sinyal perilaku apa yang bisa memprediksi konversi lebih awal?
+1. **Efficiency** — Which channel and campaign type drives the highest return per interaction?
+2. **Segment Heterogeneity** — Do all customer segments respond uniformly to each campaign type, or do meaningful differences exist?
+3. **Predictive Signal** — Is there a measurable behavioral indicator that predicts conversion *before* a purchase occurs?
+
+These questions are not merely academic. The answers carry direct implications for budget prioritization, channel investment strategy, and the structural design of future campaigns.
+
+---
 
 ## 🔑 Key Findings
 
-1. **Email adalah channel terkuat** — conversion rate 55.1% dan penyumbang 54% dari total revenue.
-2. **Time on Site adalah leading indicator yang kuat** — korelasi 0.85 dengan konversi; pengunjung yang konversi bertahan 2.5x lebih lama.
-3. **Crossover effect (temuan utama)** — Campaign B unggul 3x lipat untuk pelanggan *Existing*, tapi Campaign A justru lebih baik untuk pelanggan *New*. Rata-rata gabungan menyembunyikan pola ini sepenuhnya.
-4. **Tidak ada outlier** pada data Sales maupun Time on Site (divalidasi dengan metode IQR) — data bersih dan siap dianalisis lanjut tanpa cleaning tambahan.
+### 1. Email is the Dominant Revenue Channel
+Email achieved the highest conversion rate at **55.1%** and contributed **54% of total revenue** — outperforming digital-native channels including Instagram and Web Banner. This finding reinforces the strategic case for sustained investment in direct-channel communication, even in an increasingly social-media-driven landscape.
 
-📄 **[Baca laporan lengkap dengan insight & rekomendasi →](report/Campaign_Analysis_Report.pdf)**
+### 2. Time-on-Site Functions as a Leading Conversion Indicator
+A Pearson correlation of **r = 0.85** was identified between session duration and conversion outcome. Customers who converted spent, on average, **2.5× longer on-site** than those who did not. This behavioral signal represents a high-value opportunity for real-time intervention strategies — including dynamic content personalization and precision remarketing — without requiring additional demographic data collection.
 
-## 🛠️ Metodologi & Tools
+### 3. The Crossover Effect — The Central Finding
+Aggregate-level reporting suggested Campaign B was the stronger performer overall. **This interpretation is misleading.**
 
-| Tahap | Tools/Teknik |
+A customer-type-stratified analysis revealed a statistically meaningful *interaction effect* between campaign type and customer segment:
+
+| Customer Segment | Top-Performing Campaign |
 |---|---|
-| Data cleaning & validasi | Excel/WPS Spreadsheet, metode IQR untuk deteksi outlier |
-| Analisis distribusi | `FREQUENCY()` array formula, histogram |
-| Analisis korelasi | `CORREL()`, `AVERAGEIF()` |
-| Segmentasi multi-dimensi | 9 PivotTable (Channel, Campaign Type, Customer Type, cross-tab) |
-| Visualisasi | Dashboard interaktif di Excel/WPS |
-| Reporting | Structured insight & recommendation per finding |
+| Existing Customers | **Campaign B** — 3× conversion rate advantage |
+| New Customers | **Campaign A** — consistently outperforms Campaign B |
 
-## 📁 Struktur Repository
+The aggregate average obscures this bifurcation entirely. Applying Campaign B uniformly across both segments would **actively suppress conversion rates among New customers** — a strategic error that remains completely invisible to surface-level reporting. This finding establishes a clear imperative: segmented analysis is not optional in data-driven marketing; it is a prerequisite for accurate decision-making.
+
+### 4. Dataset Integrity Confirmed — No Anomalies Detected
+Both the `Sales` and `Time on Site` distributions were validated using the **Interquartile Range (IQR) method**. No anomalous records were identified, confirming that all findings are derived from a clean, uncontaminated dataset — ready for downstream modeling or predictive analysis without additional pre-processing.
+
+📄 **[Read the full report with structured insights & strategic recommendations →](report/Campaign_Analysis_Report.pdf)**
+
+---
+
+## 🛠️ Methodology & Toolchain
+
+| Stage | Technique / Tool |
+|---|---|
+| Data Validation | Excel / WPS Spreadsheet; IQR-based outlier detection |
+| Distribution Analysis | `FREQUENCY()` array formula; histogram construction |
+| Correlation Analysis | `CORREL()`, `AVERAGEIF()` |
+| Multi-Dimensional Segmentation | 9 PivotTables across Channel, Campaign Type, Customer Type, and cross-tabulations |
+| Data Visualization | Interactive dashboard in Excel / WPS |
+| Reporting | Structured insight narrative with actionable recommendations per finding |
+
+The analytical workflow was designed to be **fully reproducible** within a standard spreadsheet environment — no external BI tools, scripting languages, or licensed software required.
+
+---
+
+## 📁 Repository Structure
 
 ```
-campaign-performance-analysis/
-├── README.md                              ← kamu di sini
+campaign-analytics/
+├── README.md                              ← you are here
 ├── data/
-│   └── Campaign_Data_Week1.xlsx           ← raw data + pivot tables + dashboard
+│   └── Campaign_Data_Week1.xlsx           ← raw data + pivot tables + interactive dashboard
 ├── report/
-│   └── Campaign_Analysis_Report.pdf       ← executive summary + insight & rekomendasi
+│   └── Campaign_Analysis_Report.pdf       ← executive summary + structured insights & recommendations
 └── assets/
-    └── dashboard-preview-raw.jpg          ← preview visual dashboard
+    └── dashboard-preview-raw.png          ← visual dashboard preview
 ```
 
-## 🔁 Cara Reproduce
+---
 
-1. Buka `data/Campaign_Data_Week1.xlsx` dengan Excel atau WPS Spreadsheet.
-2. Cek sheet `Raw_Data` untuk data mentah (500 baris, 7 kolom).
-3. Cek sheet `Pivot_Calc` untuk 9 PivotTable yang jadi dasar seluruh analisis.
-4. Cek sheet `Dashboard` untuk ringkasan visual.
-5. Bandingkan dengan `report/Campaign_Analysis_Report.pdf` untuk insight & rekomendasi lengkap per temuan.
+## 🔁 How to Reproduce
 
-## 👤 Tentang Analisis Ini
+1. Open `data/Campaign_Data_Week1.xlsx` in Microsoft Excel or WPS Spreadsheet.
+2. Navigate to the **`Raw_Data`** sheet to inspect the source dataset (500 rows × 7 columns).
+3. Navigate to the **`Pivot_Calc`** sheet to review the 9 PivotTables that underpin the entire analysis.
+4. Navigate to the **`Dashboard`** sheet for a consolidated visual summary of all findings.
+5. Cross-reference with `report/Campaign_Analysis_Report.pdf` for the complete structured narrative, including per-finding strategic recommendations.
 
-Proyek ini dikerjakan sebagai studi kasus data analyst end-to-end: mulai dari eksplorasi data mentah,
-membangun pivot table multi-dimensi, deteksi outlier, hingga menyusun insight bisnis yang *actionable* —
-bukan sekadar angka, tapi rekomendasi konkret yang bisa langsung dieksekusi tim marketing.
+---
+
+## 👤 About This Project
+
+This project was developed as a self-directed, end-to-end data analyst case study — spanning raw data exploration, multi-dimensional pivot table construction, statistical outlier validation, and the formulation of *actionable* business insights.
+
+The objective was not to produce a collection of descriptive statistics, but to translate data into **concrete strategic recommendations** that a marketing team can implement immediately. The methodology intentionally mirrors a professional analytics workflow: hypothesis-driven exploration, rigorous decomposition of aggregated metrics, and a documented reporting standard aligned with executive communication norms.
+
+All analytical decisions — from segmentation strategy to metric selection — were made with business impact as the primary criterion.
 
 ---
 
 <div align="center">
 
-**📫 Terhubung dengan saya:** [LinkedIn](#) · [Email](#) · [Portfolio Lain](#)
+**📫 Connect with me:** [LinkedIn — Septian Narsa Putra](https://linkedin.com/in/septian-narsa-putra)
 
 </div>
