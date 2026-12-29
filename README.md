@@ -73,7 +73,7 @@ The aggregate average obscures this bifurcation entirely. Applying Campaign B un
 ### 4. Dataset Integrity Confirmed — No Anomalies Detected
 Both the `Sales` and `Time on Site` distributions were validated using the **Interquartile Range (IQR) method**. No anomalous records were identified, confirming that all findings are derived from a clean, uncontaminated dataset — ready for downstream modeling or predictive analysis without additional pre-processing.
 
-📄 **[Read the full report with structured insights & strategic recommendations →](report/Campaign_Analysis_Report.pdf)**
+📄 **[Read the full report with structured insights & strategic recommendations →](https://drive.google.com/file/d/107jyEQhoiLaj33EWKPbP4fnBe37nojEY/view?usp=sharing)**
 
 ---
 
